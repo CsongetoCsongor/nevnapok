@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Novemberi névnapok</title>
+</head>
+<body>
+
+  <h2>Novemberi névnap kereső</h2>
+
+  <label for="dayInput">Add meg a napot (1–30):</label>
+  <input type="number" id="dayInput" min="1" max="30">
+  <button onclick="showNameDay()">Keresés</button>
+
+  <p id="result"></p>
+
+  <script>
+    const novemberNevnapok = [
+      "Marianna",
+      "Achilles",
+      "Győző",
+      "Károly",
+      "Imre",
+      "Lénárd",
+      "Rezeda",
+      "Zsombor",
+      "Tivadar",
+      "Réka",
+      "Márton",
+      "Jónás",
+      "Szilvia",
+      "Aliz",
+      "Albert",
+      "Ödön",
+      "Gergő",
+      "Jenő",
+      "Miksa",
+      "Jolán",
+      "Olivér",
+      "Cecília",
+      "Kelemen",
+      "Emma",
+      "Katalin",
+      "Virgil",
+      "Virgil",
+      "Stefánia",
+      "Taksony",
+      "András" 
+    ];
+
+    function showNameDay() {
+      const day = parseInt(document.getElementById("dayInput").value);
+      const result = document.getElementById("result");
+
+      if (day < 1 || day > 30 || isNaN(day)) {
+        result.textContent = "Kérlek 1 és 30 közötti számot adj meg!";
+        return;
+      }
+
+      const nevnap = novemberNevnapok[day - 1];
+      result.textContent = `${day}. napon: ${nevnap} névnap van.`;
+    }
+  </script>
+
+</body>
+</html>
